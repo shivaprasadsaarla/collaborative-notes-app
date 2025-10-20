@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+:root{--bg:#f3f4f6;--card:#fff;--muted:#6b7280;--text:#0b1220;--accent:#7c5cff}
+[data-theme='dark']{--bg:#0b0f14;--card:#0f1724;--muted:#9aa6b2;--text:#e6eef8}
+*{box-sizing:border-box}html,body,#root{height:100%}body{margin:0;font-family:Poppins,system-ui,Arial;background:var(--bg);color:var(--text)}
+
+.sidebar {
+  position: fixed; /* stays fixed while scrolling */
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 24px 20px;
+  box-shadow: 0 8px 28px rgba(2, 6, 23, 0.08);
+  border-radius: 0 20px 20px 0;
+  z-index: 10;
+}
+
+/* brand + new note button spacing */
+.sidebar-top {
+  margin-bottom: 28px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+/* Nav links */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: background 0.2s, color 0.2s;
+  font-weight: 500;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  background: linear-gradient(180deg, var(--accent), #6b4bff);
+  color: white;
+}
+
+.new-btn {
+  display: block;
+  background: linear-gradient(180deg, var(--accent), #6b4bff);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 8px;
+  transition: transform 0.2s ease;
+}
+
+.new-btn:hover {
+  transform: translateY(-2px);
+}
+
+.main-area {
+  margin-left: 260px;
+  padding: 28px;
+  transition: margin 0.3s ease;
+}
+
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+  .main-area {
+    margin-left: 0;
+  }
+}
+
+.header{border-bottom:1px solid rgba(0,0,0,0.04);background:transparent}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+.content{padding:28px}
+.page-hero{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.small-search input {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 500px; /* make it wider but still responsive */
+}
+
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.note-card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06);display:flex;flex-direction:column;min-height:140px}
+.note-meta{font-size:13px;color:var(--muted)}
+.btn{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer}
+.category-grid{display:grid;grid-template-columns:repeat(2, minmax(200px,1fr));gap:18px}
+.category-card{background:var(--card);padding:14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+.category-left{display:flex;align-items:center;gap:12px}
+.category-icon{background:linear-gradient(180deg,rgba(140,103,230,0.12),rgba(140,103,230,0.06));padding:8px;border-radius:8px;color:var(--accent)}
+.editor{background:var(--card);padding:18px;border-radius:10px}
+.editor .title{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);font-size:18px;margin-bottom:12px}
+.editor textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);min-height:220px}
+.center{display:flex;align-items:center;justify-content:center;min-height:80vh}
+.card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+
+.input, input, textarea, select{width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+.btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;border:none}
+.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:8px}
+.muted{color:var(--muted)}
+.error{color:#dc2626;margin-top:6px}
+.note-category{color:var(--accent);text-decoration:none}
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-switch button {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-switch button.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+.theme-switch button:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.danger{background:#e02424;color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+/* Center the login form perfectly */
+.login-wrap {
+  display: flex;
+  align-items: center;          /* vertical centering */
+  justify-content: center;      /* horizontal centering */
+  width: 100vw;                 /* full viewport width */
+  height: 100vh;                /* full viewport height */
+  background: var(--bg);        /* theme-based background */
+}
+
+/* Login card styling */
+.login-card {
+  background: var(--card);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(2, 6, 23, 0.08);
+  width: 360px;                 /* consistent fixed width */
+  text-align: left;             /* clean form layout */
+}
+
+/* Optional: center the heading and subtext */
+.login-card h2 {
+  text-align: center;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.login-card p.muted {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* Responsive tweak */
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+    padding: 20px;
+  }
+}
+
+@media (max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{display:none}.content{padding:16px}}
